@@ -1,0 +1,536 @@
+.health-case {
+  --health-reveal-duration: 400ms;
+  --health-figure-delay: 110ms;
+  --health-reveal-offset: 16px;
+}
+
+.health-case-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.health-case > section { background: #000; }
+.health-case img { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .health-case-pending:is([data-health-reveal="figure"], [data-health-reveal="text"]),
+  .health-case-overview.health-case-pending .health-case-overview-text { opacity: 0; }
+
+  .health-case-enter:is([data-health-reveal="figure"], [data-health-reveal="text"]) {
+    animation: health-case-enter var(--health-reveal-duration) ease-out backwards;
+  }
+
+  .health-case-enter[data-health-reveal="figure"] {
+    animation-delay: var(--health-figure-delay);
+  }
+}
+
+@keyframes health-case-enter {
+  from { opacity: 0; transform: translateY(var(--health-reveal-offset)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.health-case-overview { position: relative; overflow: hidden; }
+.health-case-overview-text { position: absolute; inset: 0; pointer-events: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .health-case-overview.health-case-enter .health-case-text-ready {
+    animation: health-case-enter var(--health-reveal-duration) ease-out backwards;
+  }
+}
+
+
+.topbar.topbar-health { border-bottom: 0; }
+.project-page.project-page-health { background: #000; overflow-anchor: none; }
+
+.health-case-overview {
+  --health-text-duration: 680ms;
+  --health-text-stagger: 140ms;
+}
+
+.health-case-mockups {
+  position: relative;
+  z-index: 1;
+}
+
+.health-case-mockups > img {
+  border-radius: 50px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .health-case-overview.health-case-enter .health-case-text-ready {
+    animation-duration: var(--health-text-duration);
+    animation-delay: calc(var(--health-text-row) * var(--health-text-stagger));
+  }
+
+  .health-case-cover-stage > .health-case-overview {
+    position: sticky;
+    top: var(--health-cover-top);
+  }
+
+  .health-case-process .health-case-process-diagram {
+    clip-path: inset(0 0 var(--health-process-hidden, 0%));
+  }
+}
+
+.health-case-process { position: relative; z-index: 2; padding-top: 10px; }
+.health-case-process-art {
+  position: relative;
+  display: block;
+  background: linear-gradient(to bottom, transparent 95%, #000 95%);
+}
+
+.health-case-process-art .health-case-process-diagram {
+  position: absolute;
+  left: calc(260 / 3840 * 100%);
+  top: calc(344 / 2582 * 100%);
+  width: calc(3320 / 3840 * 100%);
+}
+
+
+
+
+.project-page.project-page-health {
+  --health-cover-top: 100px;
+  padding-block-start: var(--health-cover-top);
+  padding-block-end: 0;
+  overflow-x: clip;
+}
+
+@media (max-width: 740px) {
+  .project-page.project-page-health { --health-cover-top: 84px; }
+}
+
+.health-case-research {
+  container-type: inline-size;
+  margin-block-start: clamp(24px, 5vw, 72px);
+}
+.health-case-analysis {
+  position: relative;
+  overflow: hidden;
+}
+.health-case-analysis-copy { position: absolute; inset: 0; pointer-events: none; }
+.health-case-analysis-copy img {
+  position: absolute;
+  left: 4.48%;
+  width: 46.68%;
+}
+.health-case-analysis-interactions { position: absolute; inset: 0; }
+.health-case-analysis-interactions .health-case-analysis-persona {
+  position: absolute;
+  z-index: 1;
+  width: calc(685 / 3840 * 100%);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .health-case-analysis-persona { transition: scale 200ms ease-out; }
+  .health-case-analysis-persona:hover { scale: 1.045; }
+}
+.health-case-quote-row {
+  position: absolute;
+  inset-inline-start: 0;
+  width: 100%;
+  overflow: hidden;
+}
+.health-case-quote-row-short {
+  width: var(--health-quote-exit);
+  mask-image: linear-gradient(to right, #000 87%, transparent 100%);
+}
+.health-case-quote-track { display: flex; width: calc((var(--health-quote-width) + 80) / 3840 * 200cqw); }
+.health-case-quote-track span {
+  display: block;
+  width: 50%;
+  padding-inline: calc(40 / 3840 * 100cqw);
+}
+.health-case-journey {
+  position: relative;
+  z-index: 1;
+  margin-block-start: calc(clamp(18px, 4vw, 56px) + 15px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .health-case-analysis {
+    position: sticky;
+    top: min(var(--health-cover-top), calc(100svh - 73.15cqw));
+  }
+  .health-case-analysis-copy.health-case-pending img { opacity: 0; }
+  .health-case-analysis-copy.health-case-enter img {
+    animation: health-case-enter 720ms ease-out backwards;
+    animation-delay: calc(var(--health-text-row) * 170ms);
+  }
+  .health-case-quote-row.health-case-enter .health-case-quote-track {
+    animation: health-case-quotes-left 22s linear infinite;
+  }
+  @media (hover: hover) {
+    .health-case-analysis-interactions:has(.health-case-quote-row:hover) .health-case-quote-track {
+      animation-play-state: paused;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .health-case-journey {
+      view-timeline-name: --health-journey;
+    }
+    .health-case-journey > img {
+      animation: health-case-journey-rise linear both;
+      animation-timeline: --health-journey;
+      animation-range: entry 0% cover 48%;
+    }
+  }
+}
+
+@keyframes health-case-quotes-left {
+  to { transform: translateX(-50%); }
+}
+@keyframes health-case-journey-rise {
+  from { transform: translateY(4%) rotate(3.3deg); }
+  to { transform: translateY(0) rotate(0); }
+}
+
+
+.health-case > .health-case-research {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+.health-case-analysis { background: #000; }
+.health-case-strategy { position: relative; }
+.health-case-upgrade { position: relative; overflow: hidden; margin-top: 12px; }
+
+.health-case-upgrade-labels {
+  position: absolute;
+  inset: calc(480 / 2060 * 100%) 0 auto;
+  height: 100%;
+}
+.health-case-upgrade-labels img {
+  position: absolute;
+  width: calc(600 / 3840 * 100%);
+}
+.health-case-upgrade-labels .health-case-upgrade-left {
+  left: calc(212 / 3840 * 100%);
+  --health-upgrade-shift: -150%;
+}
+.health-case-upgrade-labels .health-case-upgrade-right {
+  right: calc(212 / 3840 * 100%);
+  --health-upgrade-shift: 150%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.health-case-strategy-content, .health-case-visual-stage-content) {
+    transform: translateY(var(--health-strategy-overlap, 0px));
+  }
+  .health-case-scheme { z-index: 1; }
+  .health-case-upgrade.health-case-pending .health-case-upgrade-labels img { opacity: 0; }
+  .health-case-upgrade.health-case-enter .health-case-upgrade-labels img {
+    animation: health-case-upgrade-arrive 1050ms ease-out backwards;
+    animation-delay: calc(var(--health-upgrade-index) * 160ms);
+  }
+}
+
+@keyframes health-case-upgrade-arrive {
+  from { opacity: 0; transform: translateX(var(--health-upgrade-shift)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.health-case-strategy-art { position: relative; container-type: inline-size; }
+.health-case-strategy-card { position: absolute; }
+.health-case-strategy-card img { pointer-events: none; opacity: 0; border-radius: 1.55cqw; }
+
+.health-case-architecture { position: relative; background: #000; }
+.health-case-architecture-chart {
+  position: absolute;
+  inset-inline: 0;
+  overflow: hidden;
+}
+.health-case-architecture-doctor { --health-architecture-offset: -18%; }
+.health-case-architecture-patient { --health-architecture-offset: 18%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .health-case-strategy-card img { transition: transform 220ms ease; }
+    .health-case-strategy-card:hover { z-index: 1; }
+    .health-case-strategy-card:hover img { opacity: 1; transform: scale(1.045); }
+  }
+
+  .health-case-architecture-chart.health-case-pending img { opacity: 0; }
+  .health-case-architecture-chart.health-case-enter img {
+    animation: health-case-architecture-arrive 850ms ease-out backwards;
+  }
+}
+
+@keyframes health-case-architecture-arrive {
+  from { opacity: 0; transform: translateY(var(--health-architecture-offset)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.health-case-scheme,
+.health-case-visual {
+  position: relative;
+  overflow: hidden;
+}
+
+.health-case-scheme-region {
+  position: absolute;
+  --health-scheme-entry: -48px;
+}
+
+.health-case-scheme-phone { --health-scheme-entry: 64px; }
+.health-case-scheme-phone button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+:is(.health-case-scheme-phone button, .health-case-consult-phone)[data-tilt="left"] { --health-phone-direction: -1; }
+:is(.health-case-scheme-phone button, .health-case-consult-phone)[data-tilt="right"] { --health-phone-direction: 1; }
+
+:is(.health-case-scheme-phone button, .health-case-consult-phone)[data-tilt] img {
+  transform: perspective(900px) rotateY(calc(var(--health-phone-direction) * 24deg))
+    rotateX(9deg) rotateZ(calc(var(--health-phone-direction) * 9deg)) scale(.93);
+  filter: drop-shadow(calc(var(--health-phone-direction) * -10px) 14px 12px rgb(14 27 62 / 26%));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.health-case-scheme-region, .health-case-visual-region).health-case-pending { opacity: 0; }
+  :is(.health-case-scheme-region, .health-case-visual-region).health-case-enter {
+    animation: health-case-scheme-arrive 850ms ease-out backwards;
+  }
+  :is(.health-case-scheme-phone, .health-case-consult-phone) img { transition: transform 500ms ease, filter 500ms ease; }
+}
+
+@keyframes health-case-scheme-arrive {
+  from { opacity: 0; transform: translateX(var(--health-scheme-entry)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.health-case-visual-region,
+.health-case-visual-swatch { position: absolute; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .health-case-scheme-card img,
+  .health-case-visual-swatch { transition: scale 200ms ease-out; }
+
+  .health-case-scheme-card:hover,
+  .health-case-visual-region:hover { z-index: 1; }
+
+  .health-case-scheme-card:hover img,
+  .health-case-visual-swatch:hover {
+    z-index: 1;
+    scale: 1.045;
+  }
+}
+
+.health-case-icons-replay {
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(to bottom, transparent 95%, #fff 95%);
+  cursor: pointer;
+}
+
+.health-case-icon-panel { position: absolute; }
+.health-case-icons-replay:not([data-activated]) .health-case-icon-panel { visibility: hidden; }
+
+.health-case-interface { position: relative; margin-block-start: 50px; }
+.health-case-interface-layer { position: absolute; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .health-case-interface-layer.health-case-pending { opacity: 0; }
+  .health-case-interface-layer.health-case-enter { animation: health-case-enter 720ms ease-out backwards; }
+
+  .health-case-icons-replay[data-activated] .health-case-icon-panel {
+    animation: health-case-icon-appear 760ms ease-out backwards;
+    animation-delay: var(--health-icon-delay);
+  }
+}
+
+@keyframes health-case-icon-appear {
+  from { opacity: 0; scale: .78; }
+  to { opacity: 1; scale: 1; }
+}
+
+.health-case-back-top {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: clamp(12px, 2vw, 32px);
+  margin-inline: auto;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid #cbd6f080;
+  border-radius: 50%;
+  background: #111722;
+  color: #e2eaff;
+  cursor: pointer;
+}
+
+.health-case-gradient-hit {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 10.45%;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.health-case-particle-origin {
+  position: absolute;
+  pointer-events: none;
+}
+
+.health-case-particle-origin > span {
+  position: absolute;
+  width: var(--health-particle-size);
+  height: var(--health-particle-size);
+  border-radius: 50%;
+  background: #8fabe0;
+  animation: health-case-particle-scatter 850ms ease-out both;
+}
+.health-case-particle-origin > span:nth-child(3n) { background: #a8a1e0; }
+.health-case-particle-origin > span:nth-child(3n + 1) { background: #f5f6ff; }
+
+@keyframes health-case-particle-scatter {
+  from { opacity: .85; transform: translate(0, 0) scale(.65); }
+  to { opacity: 0; transform: translate(var(--health-particle-x), var(--health-particle-y)) scale(1.2); }
+}
+
+.health-case-interface-home { position: relative; }
+.health-case-interface-part { position: absolute; }
+.health-case-interface-note { z-index: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .health-case-interface-layer:has(.health-case-interface-home) { opacity: 1; animation: none; }
+  .health-case-interface-layer.health-case-pending .health-case-interface-part:not(.health-case-interface-static) { opacity: 0; }
+  .health-case-interface-layer.health-case-enter .health-case-interface-part:not(.health-case-interface-static) {
+    animation: var(--health-interface-animation) var(--health-interface-duration) ease-out backwards;
+    animation-delay: var(--health-interface-delay);
+  }
+
+  .health-case-interface-row {
+    --health-interface-animation: health-case-interface-row;
+    --health-interface-duration: 750ms;
+  }
+  .health-case-interface-phone {
+    --health-interface-animation: health-case-interface-phone;
+    --health-interface-duration: 680ms;
+  }
+  .health-case-interface-note {
+    --health-interface-animation: health-case-interface-note;
+    --health-interface-duration: 440ms;
+  }
+}
+
+@keyframes health-case-interface-row {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes health-case-interface-phone {
+  0% { opacity: 0; scale: .72; }
+  75% { opacity: 1; scale: 1.035; }
+  100% { opacity: 1; scale: 1; }
+}
+
+@keyframes health-case-interface-note {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+
+.health-case-analysis-ring {
+  display: block;
+  position: absolute;
+  left: calc(2490 / 3840 * 100%);
+  top: calc(137 / 2813 * 100%);
+  width: calc(970 / 3840 * 100%);
+  aspect-ratio: 970 / 973;
+}
+.health-case-analysis-ring img {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.health-case-interface-mockup-stage { display: block; position: relative; width: 100%; }
+.health-case-prescription,
+.health-case-consult-phone {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.health-case-interface-mockup { position: absolute; }
+.health-case-prescription-phone:not([data-visible]) { visibility: hidden; }
+.health-case-consult-phone[data-tilt] { z-index: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .health-case-prescription-phone[data-visible] { animation: health-case-interface-phone 650ms ease-out both; }
+  @media (hover: hover) {
+    .health-case-analysis-ring img { transition: scale 180ms ease-out; }
+    .health-case-analysis-ring .health-case-arc-hovered { z-index: 1; scale: 1.045; }
+  }
+}
+
+.health-case-patient-hit {
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  border-radius: 18%;
+  background: transparent;
+  cursor: pointer;
+}
+.health-case-patient-popup { z-index: 1; pointer-events: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .health-case-patient-popup { animation: health-case-interface-phone 650ms ease-out both; }
+}
+
+@media (hover: hover) {
+  .project-page-health .health-case :is(button, a[href]),
+  .topbar-health .nav a[href] {
+    cursor: url('/media/health-click-cursor.png') 4 3, pointer;
+  }
+}
+
+.health-case-visual-stage { --health-strategy-overlap: 0px; }
+
+.health-case-visual-stage-content { padding-block-start: 30px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .health-case-visual-stage { margin-block-end: var(--health-strategy-overlap); }
+
+  .health-case-cover-stage,
+  .health-case-visual-stage-content {
+    container-type: inline-size;
+    isolation: isolate;
+  }
+
+  /* Tall cards pin after their lower edge has entered the viewport. */
+  .health-case-mockups,
+  .health-case-visual,
+  .health-case-icons {
+    position: sticky;
+    top: min(var(--health-cover-top), calc(100svh - var(--health-card-height)));
+  }
+
+  .health-case-mockups { --health-card-height: calc(2314 / 3840 * 100cqw); }
+  .health-case-visual { --health-card-height: calc(3358 / 3840 * 100cqw); }
+  .health-case-icons {
+    --health-card-height: calc(3130 / 3840 * 100cqw);
+    z-index: 1;
+  }
+  .health-case-interface { z-index: 2; }
+}

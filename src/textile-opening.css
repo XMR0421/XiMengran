@@ -1,0 +1,402 @@
+.project-page.project-page-textile {
+  --textile-nav-height: 88px;
+  padding-block-start: 0;
+  padding-block-end: 0;
+  overflow-x: clip;
+}
+
+@media (max-width: 740px) {
+  .project-page.project-page-textile {
+    --textile-nav-height: 72px;
+  }
+}
+
+.textile-intro,
+.textile-market { position: relative; }
+
+
+.textile-intro-copy {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.textile-intro-text {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.textile-market-card {
+  position: absolute;
+  background-repeat: no-repeat;
+}
+
+.textile-market-stack > .textile-market-analysis { margin-block-start: 50px; }
+
+.textile-objective-stack > .textile-profile.case-figure {
+  margin-block-start: calc(clamp(24px, 4vw, 52px) + 20px);
+}
+
+.textile-profile > img { border-radius: 2.6% / 4.08%; }
+
+.textile-strategy { margin-block-start: clamp(24px, 4vw, 52px); }
+.textile-journey-panel { margin-block-start: calc(clamp(24px, 4vw, 52px) + 10px); }
+
+.textile-strategy-stack > .textile-strategy-table {
+  margin-block-start: 80px;
+}
+
+.textile-strategy + .textile-practice.case-chapter,
+.textile-practice > .case-figure + .case-figure { margin-block-start: 0; }
+.textile-interface-stack > .textile-visual + .textile-interface { margin-block-start: 30px; }
+
+.textile-architecture,
+.textile-visual,
+.textile-interface,
+.textile-practice-end { position: relative; }
+
+.textile-practice-end {
+  padding-block-end: 54px;
+  background: #fbfdff;
+  border-radius: 50px 50px 0 0;
+  overflow: clip;
+}
+.textile-practice-end .health-case-back-top { inset-block-end: 6px; }
+.textile-practice > .textile-practice-end { margin-block-start: 20px; }
+.textile-book-art { position: relative; }
+.textile-book-thumbnail,
+.textile-book-preview {
+  display: block;
+  padding: 0;
+  border: 0;
+  background-repeat: no-repeat;
+}
+.textile-book-thumbnail { position: absolute; }
+@media (prefers-reduced-motion: no-preference) {
+  .textile-book-thumbnail {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .textile-book-art[data-entered] .textile-book-thumbnail {
+    animation:
+      textile-book-deal 320ms ease-out var(--deal-delay) both,
+      textile-book-spread 650ms cubic-bezier(.2, .7, .25, 1) 1580ms forwards;
+  }
+}
+
+@keyframes textile-book-deal {
+  from {
+    opacity: 0;
+    transform: translate(var(--stack-x), calc(var(--stack-y) + 90%)) scale(1.12) rotate(-7deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate(var(--stack-x), var(--stack-y)) scale(1.25);
+  }
+}
+
+@keyframes textile-book-spread {
+  from { transform: translate(var(--stack-x), var(--stack-y)) scale(1.25); }
+  to { transform: none; pointer-events: auto; }
+}
+.project-page-textile .textile-book-thumbnail { cursor: zoom-in; }
+.textile-book-dialog {
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.textile-book-dialog::backdrop { background: rgb(0 0 0 / 68%); }
+.textile-book-dialog > .textile-book-preview {
+  width: min(88vw, 1100px, 116svh);
+  transform-origin: top left;
+  cursor: zoom-out;
+}
+
+.textile-architecture { overflow: clip; background: linear-gradient(105deg, #111b21, #151822 55%, #2c2d30); }
+.textile-architecture-content,
+.textile-interface-home,
+.textile-interface-heading { display: none; }
+
+.textile-category-zoom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.textile-category-illustration {
+  position: absolute;
+  pointer-events: auto;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+.textile-category-illustration[aria-pressed="true"] {
+  z-index: 1;
+  scale: 1.5;
+}
+.textile-category-illustration:focus { z-index: 2; }
+.textile-mockup-entrance {
+  position: absolute;
+  inset: calc(8040 / 12218 * 100%) 0 0;
+  pointer-events: none;
+}
+.textile-mockup-desktop { position: absolute; inset: 0; }
+.textile-mockup-desktop > img { position: absolute; height: auto; }
+.textile-mockup-phone {
+  position: absolute;
+  left: calc(2220 / 3840 * 100%);
+  top: calc(2321 / 4178 * 100%);
+  width: calc(414 / 3840 * 100%);
+}
+.textile-mockup-phone > img { display: block; width: 100%; height: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .textile-category-illustration { transition: scale 360ms ease-in-out; }
+  :is(.textile-mockup-desktop, .textile-mockup-phone):not([data-entered]) > img {
+    clip-path: inset(0 0 100%);
+  }
+  :is(.textile-mockup-desktop, .textile-mockup-phone)[data-entered] > img {
+    animation: textile-reveal-down 1600ms ease-in-out both;
+  }
+}
+
+.textile-objective { position: relative; overflow: clip; }
+.textile-objective-column { position: absolute; inset: 0; pointer-events: none; }
+.textile-objective-card { pointer-events: auto; }
+
+.textile-journey { position: relative; }
+
+.textile-journey-chart,
+.textile-journey-trigger {
+  position: absolute;
+  inset: 15.846154% 5.364583% 7.692308%;
+  border-radius: 1.63% / 2.81%;
+}
+
+.textile-journey-chart {
+  overflow: hidden;
+  background: #fcfdff;
+}
+
+.textile-journey-art {
+  position: absolute;
+  inset-inline-start: 3.68%;
+  inset-block-end: 7.34%;
+  width: 92.65%;
+  height: auto;
+  transform-origin: left bottom;
+}
+
+.textile-journey-trigger {
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.textile-strategy-table { position: relative; }
+.textile-strategy > .textile-demand { margin-block-start: calc(clamp(24px, 4vw, 52px) - 20px); }
+.textile-demand-art { position: relative; }
+.textile-demand-tier { position: absolute; inset: 0; pointer-events: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .textile-journey-art { animation: textile-journey-expand 1250ms ease-out both; }
+  .textile-strategy-stack { isolation: isolate; }
+  .textile-journey-stack {
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+    padding-block-end: 72px;
+    background: #000 content-box;
+  }
+  .textile-journey-panel {
+    position: sticky;
+    top: var(--textile-nav-height);
+    bottom: 0;
+  }
+  .textile-strategy-stack > .textile-strategy-table {
+    margin-block-start: 8px;
+  }
+
+  .textile-interface-stack { container-type: inline-size; isolation: isolate; }
+  .textile-interface-stack > .textile-visual {
+    position: sticky;
+    top: min(var(--textile-nav-height), calc(100svh - 1508 / 3840 * 100cqw));
+  }
+  .textile-interface-heading {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto;
+    overflow: clip;
+  }
+  .textile-interface-piece { position: absolute; background-repeat: no-repeat; --interface-entry-x: -55%; }
+  .textile-interface-piece:last-child { --interface-entry-x: 55%; }
+  .textile-interface-heading:not([data-entered]) .textile-interface-piece { opacity: 0; }
+  .textile-interface-heading[data-entered] .textile-interface-piece {
+    animation: textile-interface-arrive 950ms ease-out both;
+  }
+  .textile-interface-home {
+    display: block;
+    position: absolute;
+    inset: calc(1950 / 12218 * 100%) 0 auto;
+    pointer-events: none;
+  }
+  .textile-interface-home-side {
+    position: absolute;
+    top: 0;
+    height: auto;
+    opacity: 0;
+  }
+  .textile-interface-home-left {
+    left: calc(500 / 3840 * 100%);
+    width: calc(1070 / 3840 * 100%);
+    --interface-entry-x: 90%;
+  }
+  .textile-interface-home-right {
+    left: calc(2590 / 3840 * 100%);
+    width: calc(760 / 3840 * 100%);
+    --interface-entry-x: -95%;
+  }
+  .textile-interface[data-heading-finished] .textile-interface-home[data-entered] .textile-interface-home-side {
+    animation: textile-interface-arrive 1250ms cubic-bezier(.2, .7, .25, 1) both;
+  }
+  .textile-architecture > img { clip-path: inset(0 0 68%); }
+  .textile-architecture-content { display: block; position: absolute; inset: 0; pointer-events: none; }
+  .textile-architecture-content > img { clip-path: inset(32% 0 0); }
+  .textile-architecture:not([data-entered]) .textile-architecture-content { opacity: 0; }
+  .textile-architecture[data-entered] .textile-architecture-content {
+    --health-architecture-offset: 18%;
+    animation: health-case-architecture-arrive 850ms ease-out both;
+  }
+  .textile-objective-stack { position: relative; z-index: 1; }
+  .textile-market-stack,
+  .textile-objective-stack {
+    container-type: inline-size;
+    isolation: isolate;
+  }
+
+  .textile-market-stack .textile-market {
+    position: sticky;
+    top: min(var(--textile-nav-height), calc(100svh - 1754 / 3840 * 100cqw));
+  }
+
+  .textile-market-analysis {
+    position: relative;
+    z-index: 2;
+  }
+
+  .textile-objective {
+    position: sticky;
+    top: min(var(--textile-nav-height), calc(100svh - 1990 / 3840 * 100cqw));
+  }
+
+  .textile-profile { position: relative; z-index: 2; }
+
+  .textile-objective-column {
+    --objective-entry-x: -38%;
+    transition: translate 1050ms cubic-bezier(.2, .7, .25, 1), opacity 750ms ease-out;
+  }
+
+  .textile-objective-column:last-child { --objective-entry-x: 38%; }
+  .textile-objective:not([data-entered]) .textile-objective-column {
+    translate: var(--objective-entry-x);
+    opacity: 0;
+  }
+
+  .textile-intro[data-entered] .textile-intro-text {
+    animation: health-case-enter 680ms ease-out var(--textile-delay) backwards;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .textile-strategy-stack > .textile-strategy-table {
+      animation: textile-reveal-down linear both;
+      animation-timeline: view(block var(--textile-nav-height) 12%);
+      animation-range: entry 0% entry 90%;
+    }
+    .textile-demand {
+      border-radius: 2.6% / 4.06%;
+      overflow: clip;
+    }
+    .textile-profile {
+      view-timeline-name: --textile-profile-entry;
+      view-timeline-inset: var(--textile-nav-height) max(0px, calc(100svh - var(--textile-nav-height) - 1990 / 3840 * 100cqw));
+    }
+    .textile-profile > img {
+      transform-origin: center top;
+      animation: textile-profile-tilt linear both;
+      animation-timeline: --textile-profile-entry;
+      animation-range: entry 0% entry 100%;
+    }
+    .textile-strategy-stack > .textile-strategy-table[data-entered-from-above] {
+      animation: textile-reveal-down 850ms ease-out both;
+    }
+    .textile-profile[data-entered-from-above] > img {
+      animation: textile-profile-tilt 650ms ease-out both;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .textile-strategy-table[data-entered] .textile-strategy-cell {
+    animation: textile-strategy-wave 1050ms ease-in-out calc(var(--strategy-column) * 130ms) both;
+  }
+  .textile-demand:not([data-entered]) .textile-demand-tier { opacity: 0; }
+  .textile-demand[data-entered] .textile-demand-tier {
+    animation: textile-demand-fade 1000ms ease-in-out var(--demand-tier-delay) both;
+  }
+}
+
+@keyframes textile-strategy-wave {
+  0%, 100% { translate: 0 0; }
+  27% { translate: 0 -18%; }
+  65% { translate: 0 10%; }
+}
+
+@keyframes textile-reveal-down {
+  from { clip-path: inset(0 0 100%); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes textile-demand-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes textile-interface-arrive {
+  from { transform: translateX(var(--interface-entry-x)); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes textile-profile-tilt {
+  from { rotate: 3deg; }
+  to { rotate: 0deg; }
+}
+
+@keyframes textile-journey-expand {
+  from { scale: .005; }
+  to { scale: 1; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .textile-market-card { transition: scale 220ms ease-out; }
+  .textile-market-card:hover { z-index: 1; scale: 1.045; }
+}
+
+@media (hover: hover) {
+  .project-page-textile :is(button, a[href]),
+  .topbar-project:has(+ .project-page-textile) a[href] {
+    cursor: url('/media/health-click-cursor.png') 4 3, pointer;
+  }
+}
+.topbar-project:has(+ .project-page-textile) { border-bottom: 0; }
+
