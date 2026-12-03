@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 const stepAngle = .64;
-const stripCount = 150;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const wrap = (value, count) => ((value % count) + count) % count;
 
@@ -63,6 +62,7 @@ function paintGallery(ctx, width, height, images, scene) {
     const size = Math.min(.82 + .18 * prominence + .028 * scene.zoom * prominence, (height - 36) / panelHeight);
     const brightness = clamp(1 - Math.abs(angle) * .37, .49, 1);
     const bounds = [];
+    const stripCount = clamp(Math.ceil(width * .075), 48, 110);
     const sourceWidth = image.width / stripCount;
     const panelWidth = width * .57;
     const cornerRadius = Math.min(30, panelWidth / 2, panelHeight / 2);
@@ -79,12 +79,12 @@ function paintGallery(ctx, width, height, images, scene) {
 
     // Clip the projected texture as a single silhouette, independent of the image strips.
     const outline = [];
-    const outlineSteps = stripCount * 4;
+    const outlineSteps = stripCount * 2;
     let previous = project(0);
     const stripEdges = [previous];
     for (let point = 1; point <= outlineSteps; point++) {
       const next = project(point / outlineSteps);
-      if (point % 4 === 0) stripEdges.push(next);
+      if (point % 2 === 0) stripEdges.push(next);
       if (next.x > previous.x) {
         if (!outline.length) outline.push(previous);
         outline.push(next);
@@ -133,7 +133,7 @@ export default function CoverGallery({ entries, media, getInitialIndex, onOpen }
   const drag = useRef(null);
   const [active, setActive] = useState(getInitialIndex);
   const count = entries.length;
-  const imageUrls = entries.map((entry) => media(entry.image)).join('|');
+  const imageUrls = entries.map((entry) => media(entry.coverImage || entry.image)).join('|');
   const coverTitles = JSON.stringify(entries.map(({ name, summary, wideCover, originalCover }) => ({ name, summary, wideCover, originalCover })));
 
   useEffect(() => {
@@ -147,7 +147,7 @@ export default function CoverGallery({ entries, media, getInitialIndex, onOpen }
     const images = imageUrls.split('|').map((url, index) => {
       const img = new Image();
       img.decoding = 'async';
-      img.fetchPriority = index === initialIndex ? 'high' : 'auto';
+      img.fetchPriority = index === initialIndex ? 'high' : 'low';
       img.src = url;
       return img;
     });

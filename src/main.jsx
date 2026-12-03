@@ -14,7 +14,7 @@ const email = '2958267343@qq.com';
 const media = (file) => import.meta.env.BASE_URL + 'media/' + file;
 
 const projects = [
-  { name: '杜仲健康', summary: '让社区就医与健康服务更易使用', type: 'APP 设计 · 用户体验', image: 'health-cover.png', originalCover: true, detail: 'health-case.jpg', description: '围绕社区就医服务完成用户调研、旅程梳理和移动端交互设计，呈现从功能架构到关键界面的设计过程。' },
+  { name: '杜仲健康', summary: '让社区就医与健康服务更易使用', type: 'APP 设计 · 用户体验', image: 'health-cover.png', coverImage: 'health-cover-optimized.webp', originalCover: true, detail: 'health-case.jpg', description: '围绕社区就医服务完成用户调研、旅程梳理和移动端交互设计，呈现从功能架构到关键界面的设计过程。' },
   { name: '布期而遇', summary: '用数字展陈呈现传统纺织工艺', type: 'Web 设计 · 非遗纺织', image: 'textile.webp', wideCover: true, detail: 'textile-case.jpg', description: '以传统纺织手工艺为主题，从市场调研、信息架构到多端页面设计，探索非遗内容的数字化呈现。' },
   { name: '小红书 AI+ 社区体验', summary: '把社区收藏变成可执行的出行计划', type: 'Vibe Coding · 交互原型', image: 'travel.webp', detail: 'travel-case.webp', description: '围绕社区收藏和出行规划设计 AI 辅助流程，将收藏与灵感转化为可执行的出行计划。' },
   { name: 'AI 视觉探索', summary: '生成式视觉中的角色、海报与场景', type: 'AIGC · 视觉设计', image: 'aigc.webp', description: '通过生成式工具探索海报、角色、图标和场景，并整理为多组视觉实验。' },
@@ -570,7 +570,7 @@ function App() {
                 }}>
                   <strong>{entry.name}</strong>
                   <small>{entry.date || entry.type}</small>
-                  <img src={media(entry.image)} alt="" loading="lazy" />
+                  <img src={media(entry.coverImage || entry.image)} alt="" loading="lazy" />
                 </a>
               </li>
             ))}
