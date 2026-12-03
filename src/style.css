@@ -285,6 +285,7 @@ img { display: block; max-width: 100%; }
 }
 .aigc-showcase {
   --aigc-gap: clamp(8px, 1vw, 16px);
+  --aigc-row-height: min(clamp(120px, 18vw, 260px), 29svh);
   display: grid;
   gap: var(--aigc-gap);
   padding-block: clamp(24px, 4vw, 56px);
@@ -296,7 +297,7 @@ img { display: block; max-width: 100%; }
   flex: none;
   align-items: flex-end;
   gap: var(--aigc-gap);
-  min-height: clamp(155px, 24vw, 345px);
+  min-height: var(--aigc-row-height);
   padding-inline-end: var(--aigc-gap);
 }
 .aigc-strip:nth-child(2) .aigc-row { align-items: flex-start; }
@@ -313,13 +314,13 @@ img { display: block; max-width: 100%; }
 .aigc-tile > img {
   display: block;
   width: auto;
-  height: calc(clamp(155px, 24vw, 345px) * var(--tile-size));
+  height: calc(var(--aigc-row-height) * var(--tile-size));
 }
 @media (prefers-reduced-motion: no-preference) {
   .aigc-strip { overflow: hidden; }
   .aigc-row[aria-hidden] { display: flex; }
-  .aigc-track { animation: aigc-strip-scroll 60s linear infinite; }
-  .aigc-strip:nth-child(2) .aigc-track { animation-direction: reverse; animation-delay: -4s; }
+  .aigc-track { animation: aigc-strip-scroll 28s linear infinite; }
+  .aigc-strip:nth-child(2) .aigc-track { animation-direction: reverse; animation-delay: -1.87s; }
   .aigc-showcase:hover .aigc-track,
 .aigc-showcase:has(:focus-visible) .aigc-track,
   .aigc-showcase:has(+ .aigc-preview[open]) .aigc-track { animation-play-state: paused; }

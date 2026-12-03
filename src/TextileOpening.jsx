@@ -447,7 +447,7 @@ export default function TextileOpening({ media }) {
   const intro = useTextileVisibility();
   const demand = useTextileVisibility();
   const strategyTable = useTextileVisibility(undefined, '0px 0px -38% 0px');
-  const market = media('textile-market.png');
+  const market = media('textile-market-blended.webp');
   const strategy = media('textile-strategy-7.png');
   return (
     <>
