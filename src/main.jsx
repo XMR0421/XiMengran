@@ -552,8 +552,8 @@ function App() {
           )}
           {isAboutPage ? (
             <div className="about-downloads" role="group" aria-label="PDF 下载">
-              <a className="pill" href={media('resume.pdf')} download="习梦然-个人简历.pdf" aria-label="下载简历 PDF">简历</a>
-              <a className="pill" href={media('portfolio.pdf')} download="习梦然作品集_compressed.pdf" aria-label="下载作品集 PDF">作品集</a>
+              <a className="pill" href={media('resume.pdf')} download="习梦然-个人简历.pdf" aria-label="下载简历 PDF"><span>简历</span></a>
+              <a className="pill" href={media('portfolio.pdf')} download="习梦然作品集_compressed.pdf" aria-label="下载作品集 PDF"><span>作品集</span></a>
             </div>
           ) : <a className="pill" href={aboutUrl}>个人简历</a>}
         </div>
